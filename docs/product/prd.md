@@ -136,7 +136,7 @@ An ISV partner has no quick, overall and readable answer to **"what have we buil
 | F5: Version hierarchy | FR-14 to FR-16 | Q4 |
 | All features | FR-17 to FR-20, NFR-01 to NFR-09 | Q1 to Q4 |
 
-The scope is sized for at most 5 user stories (KYP-10): one per feature, with the rules that apply to every feature and the non-functional requirements as acceptance criteria of those stories. If the scope has to shrink, the Should requirements are the first candidates to move out, by changing this document.
+The scope is sized for at most 5 [user stories](user-stories.md) (KYP-10): one per feature, with the rules that apply to every feature and the non-functional requirements as acceptance criteria of those stories. A link between two pages belongs to the story that delivers the page it opens. If the scope has to shrink, the Should requirements are the first candidates to move out, by changing this document.
 
 ### Out of scope
 

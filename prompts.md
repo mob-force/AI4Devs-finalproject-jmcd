@@ -139,6 +139,12 @@ Apply the required changes, commit the changes and push it to github
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-11-29-mvp-user-stories.md))
+
+```text
+pick up the ticket KYP-10, move it to in-progress, create a branch and implement it
+```
+
 **Prompt 2:**
 
 **Prompt 3:**
