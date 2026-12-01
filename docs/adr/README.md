@@ -75,3 +75,6 @@ What was decided.
 | [0009](0009-aaf-author-agent.md) | Model and form of the AAF author agent | Adopted |
 | [0010](0010-aaf-reviewer-panel.md) | Model and form of the AAF reviewer panel | Adopted |
 | [0011](0011-forum-review-command-and-chair.md) | The architecture review runs as a command with a separate chair | Adopted |
+| [0012](0012-ui-lightning-web-components.md) | Build the UI with Lightning web components and base components, without third-party libraries | Proposed |
+| [0013](0013-views-read-kyp-objects-loaded-by-hand.md) | Views read only KYP's custom objects, which the MVP loads and refreshes by hand | Proposed |
+| [0014](0014-access-through-permission-sets.md) | Give access to all KYP records or none, through permission sets | Proposed |
