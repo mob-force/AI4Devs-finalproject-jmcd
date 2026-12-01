@@ -78,3 +78,8 @@ What was decided.
 | [0012](0012-ui-lightning-web-components.md) | Build the UI with Lightning web components and base components, without third-party libraries | Proposed |
 | [0013](0013-views-read-kyp-objects-loaded-by-hand.md) | Views read only KYP's custom objects, which the MVP loads and refreshes by hand | Proposed |
 | [0014](0014-access-through-permission-sets.md) | Give access to all KYP records or none, through permission sets | Proposed |
+| [0015](0015-lookup-relationships.md) | Relate KYP objects with lookups only, and block the deletion of referenced records | Proposed |
+| [0016](0016-version-ancestry.md) | Model ancestry as a lookup to the immediate ancestor, with "no ancestor" stated explicitly | Proposed |
+| [0017](0017-version-dependencies.md) | Hold each declared dependency as a record that can point outside KYP | Proposed |
+| [0018](0018-customers-on-installations.md) | Relate customers to subscriber orgs through installations, and derive who is active | Proposed |
+| [0019](0019-source-identifiers.md) | Key loaded records on 15-character Salesforce IDs, and installations on org and package | Proposed |
