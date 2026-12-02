@@ -1,6 +1,6 @@
 # ADR 0022: Report missing information as a status in the response, and raise errors only when a request cannot be answered
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-19
 

@@ -1,6 +1,6 @@
 # ADR 0021: Give each UI component one read operation shaped on what it shows
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-19
 

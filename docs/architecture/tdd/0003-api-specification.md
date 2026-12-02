@@ -1,6 +1,6 @@
 # TDD 0003: API of the Apex layer for the UI
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-19
 
@@ -8,9 +8,9 @@
 
 This is the contract between the Lightning web components of Know Your Package (KYP) and its Apex controllers: each operation, its input, response and errors, and the custom objects it reads. It serves FR-01 to FR-20 and NFR-01 to NFR-09 of the [PRD](../../product/prd.md).
 
-It builds on documents that are confirmed, except the three ADRs of this branch:
+It builds on documents that are confirmed:
 
-- [TDD 0001](0001-mvp-architecture.md), [TDD 0002](0002-data-model.md) and ADRs [0012](../../adr/0012-ui-lightning-web-components.md) to [0020](../../adr/0020-source-identifiers.md) are `Adopted`. [ADR 0007](../../adr/0007-apex-layering.md) is still `Proposed`. ADRs 0021 to 0023 are written with this design and are `Proposed` with it.
+- [TDD 0001](0001-mvp-architecture.md), [TDD 0002](0002-data-model.md) and ADRs [0012](../../adr/0012-ui-lightning-web-components.md) to [0020](../../adr/0020-source-identifiers.md) are `Adopted`. [ADR 0007](../../adr/0007-apex-layering.md) is still `Proposed`. ADRs 0021 to 0023 are written with this design and are `Adopted` with it.
 - The user stories of KYP-10 (US-01 to US-05, criteria C- and AC-, open questions OQ-) are [merged](../../product/user-stories.md) and cited here by ID. A product review on that pull request raised two minor points, called F1 and F2 below.
 
 TDD 0001 names the components, controllers and Services and leaves their inputs and outputs, which P-16 requires, to this design. Entry points only translate and call a Service (P-01 to P-03), Selectors hold the queries (P-07) and only current requirements are built (P-17).

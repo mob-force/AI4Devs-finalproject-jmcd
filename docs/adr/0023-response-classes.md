@@ -1,6 +1,6 @@
 # ADR 0023: Return responses as top-level Apex classes named `<Name>Response` and `<Name>Data`
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-19
 
