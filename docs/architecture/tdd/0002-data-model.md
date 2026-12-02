@@ -1,6 +1,6 @@
 # TDD 0002: Salesforce data model of the KYP MVP
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-18
 
