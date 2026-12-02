@@ -8,10 +8,10 @@
 
 This is the data model of Know Your Package (KYP): the custom objects, their fields and relationships, and the source data that fills them. It has to hold everything the [PRD](../../product/prd.md) shows (D12, DEP-01), so that the reference questions Q1 to Q4 of the [product idea](../../product/idea.md) can be answered. It serves FR-01 to FR-20, NFR-03 and NFR-04.
 
-It builds on documents that are **not confirmed**:
+It builds on documents that are confirmed:
 
-- [TDD 0001](0001-mvp-architecture.md), [ADR 0013](../../adr/0013-views-read-kyp-objects-loaded-by-hand.md) and [ADR 0014](../../adr/0014-access-through-permission-sets.md) are `Proposed` and have had no forum review. TDD 0001 names the six objects and sets [six requirements](0001-mvp-architecture.md#custom-objects) for this model.
-- The user stories of KYP-10 (US-01 to US-05, criteria C- and AC-, open questions OQ-) are an **unmerged draft** (draft pull request #17), cited here by ID.
+- [TDD 0001](0001-mvp-architecture.md), [ADR 0013](../../adr/0013-views-read-kyp-objects-loaded-by-hand.md) and [ADR 0014](../../adr/0014-access-through-permission-sets.md) are `Adopted`. TDD 0001 names the six objects and sets [six requirements](0001-mvp-architecture.md#custom-objects) for this model.
+- The [user stories](../../product/user-stories.md) of KYP-10 (US-01 to US-05, criteria C- and AC-) and the product decisions D13 to D18 that answer their open questions OQ-1 to OQ-6 are merged.
 
 Constraints: only custom objects hold app data (P-12); relationships follow P-13, separate objects P-14, external IDs P-15, names P-19 to P-21 and descriptions P-22; only what a current requirement needs is built (P-17); data is loaded by hand (D12); the data describes one org, the Dev Hub with the License Management App (LMA) in it (D4).
 
@@ -25,17 +25,17 @@ Constraints: only custom objects hold app data (P-12); relationships follow P-13
 
 | Decision | Record |
 |---|---|
-| All relationships are lookups, and referenced records cannot be deleted | [ADR 0015](../../adr/0015-lookup-relationships.md) |
-| Ancestry is a lookup to the immediate ancestor, with "no ancestor" stated | [ADR 0016](../../adr/0016-version-ancestry.md) |
-| One record per declared dependency, own or external | [ADR 0017](../../adr/0017-version-dependencies.md) |
-| Customers relate to orgs through installations; active customers are derived | [ADR 0018](../../adr/0018-customers-on-installations.md) |
-| 15-character IDs; installations keyed on org and package | [ADR 0019](../../adr/0019-source-identifiers.md) |
+| All relationships are lookups, and referenced records cannot be deleted | [ADR 0016](../../adr/0016-lookup-relationships.md) |
+| Ancestry is a lookup to the immediate ancestor, with "no ancestor" stated | [ADR 0017](../../adr/0017-version-ancestry.md) |
+| One record per declared dependency, own or external | [ADR 0018](../../adr/0018-version-dependencies.md) |
+| Customers relate to orgs through installations; active customers are derived | [ADR 0019](../../adr/0019-customers-on-installations.md) |
+| 15-character IDs; installations keyed on org and package | [ADR 0020](../../adr/0020-source-identifiers.md) |
 
 ### Rules for every object
 
 - All six objects are custom. No standard object holds app data or gets a field (P-12), and no KYP relationship points to one. The system fields of every record (owner, creator, system dates) are not used: the system creation date is that of the load.
-- `Source_Id__c` is text, required, unique, case-sensitive and an external ID (P-15, ADR 0019).
-- Relationships are lookups set to "Don't allow deletion" (ADR 0015).
+- `Source_Id__c` is text, required, unique, case-sensitive and an external ID (P-15, ADR 0020).
+- Relationships are lookups set to "Don't allow deletion" (ADR 0016).
 - Nothing derived is stored (ADR 0013). There is no record type, trigger or roll-up summary field.
 - Access follows ADR 0014: org-wide default Public Read/Write for internal users and Private for external users on all six objects, granted by permission sets (P-41).
 - In the object sections, the opening sentences are the content of the object's metadata description, and the description and source columns that of each field's (P-22). A checkbox is off by default.
@@ -113,7 +113,7 @@ One dependency declared by a version. **Source:** one entry of the `Dependencies
 | Field | Type | Required | Description | Source |
 |---|---|---|---|---|
 | `Name` | Record name, auto number | Automatic | Record number | None |
-| `Source_Id__c` | Text (31) | Yes | Declaring and needed version IDs (ADR 0019) | Composed |
+| `Source_Id__c` | Text (31) | Yes | Declaring and needed version IDs (ADR 0020) | Composed |
 | `Package_Version__c` | Lookup | Yes | Declaring version | The version whose `Dependencies` were read |
 | `Required_Package_Version__c` | Lookup | No | Needed version, if own and held | Match of `subscriberPackageVersionId` on `Subscriber_Version_Id__c` |
 | `Required_Subscriber_Version_Id__c` | Text (15) | Yes | Identifier of the needed version, which always identifies the dependency (FR-13) | `subscriberPackageVersionId` |
@@ -135,12 +135,12 @@ An org where a package of the partner is or was installed. **Source:** `PackageS
 
 ### `Package_Installation__c`
 
-A package in an org: the version it runs and its customer. One record for each org and package (ADR 0018). **Source:** `PackageSubscriber`; the customer comes from the LMA licence.
+A package in an org: the version it runs and its customer. One record for each org and package (ADR 0019). **Source:** `PackageSubscriber`; the customer comes from the LMA licence.
 
 | Field | Type | Required | Description | Source |
 |---|---|---|---|---|
 | `Name` | Record name, auto number | Automatic | Record number | None |
-| `Source_Id__c` | Text (31) | Yes | Org ID and package ID (ADR 0019) | `OrgKey`, `MetadataPackageId` |
+| `Source_Id__c` | Text (31) | Yes | Org ID and package ID (ADR 0020) | `OrgKey`, `MetadataPackageId` |
 | `Subscriber_Org__c` | Lookup | Yes | Org | `OrgKey` |
 | `Package_Version__c` | Lookup | Yes | Installed version | `MetadataPackageVersionId`, matched on `Subscriber_Version_Id__c` |
 | `Customer__c` | Lookup | No | Customer; empty means unknown (A14) | Account of the licence (rule L-6) |
@@ -172,16 +172,16 @@ The Domain classes of TDD 0001 apply these rules, so that every view reads the d
 
 | Value | Rule | Serves |
 |---|---|---|
-| Counted package | `Package_Type__c` is `Managed` and the package is not deleted | FR-01, FR-19 |
-| Latest promoted, latest beta | Among the versions of that kind that are not deleted, the latest `Source_Created_Date__c`. Equal or empty dates are open (OQ-5) | FR-02, FR-12 |
+| Counted package | `Package_Type__c` is `Managed`. A deleted package is processed like any other and shown as deleted (D13) | FR-01, FR-19 |
+| Latest promoted, latest beta | Among the versions of that kind, deleted ones included (D13), the latest `Source_Created_Date__c`. The date is unique for each package (D16), so equal dates do not occur | FR-02, FR-12 |
 | Current installation | `Is_Current__c` is on. Others are neither counted nor listed | FR-18 |
 | Active customers of a version (D3) | Distinct customers of its current installations in orgs of type `Production`, whatever the `Org_Status__c` | A5, A16 |
-| Active customers of a package | The same over all its versions, each customer once. Deleted versions are open (OQ-1) | FR-03, FR-07 |
+| Active customers of a package | The same over all its versions, each customer once. Deleted versions are included (D13) | FR-03, FR-07 |
 | Customer active on a version | It has at least one such installation; then all its rows for that version show it as active | FR-10 |
 | Unknown production orgs of a version | Its current installations in production orgs with an empty `Customer__c` | FR-17 |
 | Org with no type | Listed with the type not available and not counted; each count it could change is reported incomplete | FR-20, NFR-04 |
-| Ancestry | Table in ADR 0016 | FR-14, FR-15 |
-| Dependencies | Tables in ADR 0017 | FR-11, FR-13 |
+| Ancestry | Table in ADR 0017 | FR-14, FR-15 |
+| Dependencies | Tables in ADR 0018 | FR-11, FR-13 |
 
 ### Where the data comes from
 
@@ -205,7 +205,7 @@ Order: (1) packages, customers and subscriber orgs; (2) versions; (3) ancestry f
 
 | ID | Rule |
 |---|---|
-| L-1 | IDs are cut to 15 characters and keys composed as in ADR 0019 |
+| L-1 | IDs are cut to 15 characters and keys composed as in ADR 0020 |
 | L-2 | Exports include deleted packages and versions, which are marked and never removed |
 | L-3 | A refresh writes every field the source feeds, checkboxes and empty values included, so that a value removed at the source is cleared in KYP |
 | L-4 | `Has_No_Ancestor__c` is on only when the source gives no ancestor. `Is_Dependency_List_Complete__c` is on only after every declared dependency of the version is saved |
@@ -249,7 +249,7 @@ The assumed volume is that of TDD 0001 (AS-1): up to 50 packages, 500 versions, 
 
 | From | Difference | Reason |
 |---|---|---|
-| P-15; TDD 0001, custom objects table | The `Source_Id__c` of an installation is composed from org and package IDs, not the ID of the `PackageSubscriber` record. The dependency key is composed too, as TDD 0001 states | An upgraded org must stay one record, and licences must match it (ADR 0019) |
+| P-15; TDD 0001, custom objects table | The `Source_Id__c` of an installation is composed from org and package IDs, not the ID of the `PackageSubscriber` record. The dependency key is composed too, as TDD 0001 states | An upgraded org must stay one record, and licences must match it (ADR 0020) |
 | TDD 0001, data sources | `SubscriberPackage` is also a source | It holds the name of an external package (FR-13) |
 
 ## Consequences
@@ -276,19 +276,19 @@ Assumptions. None was checked in an org.
 | AS-5 | Package names fit in a record name, said to hold 80 characters (community posts, search summary), and the other text values in the lengths above |
 | AS-6 | A custom text field can be a unique, case-sensitive external ID, two on one object (a search summary gives a limit of 25 [S12]). A field of length 15 refuses a longer value, or cuts it if the loading tool is set to |
 | AS-7 | Standard tools upsert on an external ID, as Apex does [S8], set a lookup through the external ID of the record it points to, and may leave a field unchanged on an empty value unless told otherwise (L-3) |
-| AS-8 | A required lookup and a required restricted picklist are possible. If the picklist cannot be required, a validation rule requires `Package_Type__c`. The assumptions of ADR 0015 and ADR 0016 also apply |
+| AS-8 | A required lookup and a required restricted picklist are possible. If the picklist cannot be required, a validation rule requires `Package_Type__c`. The assumptions of ADR 0016 and ADR 0017 also apply |
 
-Open questions. The design follows the assumed answer until one is given.
+Questions answered by the Product Owner. None is open.
 
-| ID | Question | Assumed |
+| ID | Question | Answer |
 |---|---|---|
 | Q-1 | Is the version tag an acceptable source of the commit (TDD 0001, Q-3 and RK-1)? | Yes; empty when the tag holds none |
 | Q-2 | Who is the customer when the licences of an org for a package name different accounts? | Unknown (L-6) |
-| Q-3 | Is a dependency on a partner's own package that KYP does not load, such as a first-generation one, marked as external? | Yes. An own version that should be loaded and is not stays "not known" (ADR 0017) |
+| Q-3 | Is a dependency on a partner's own package that KYP does not load, such as a first-generation one, marked as external? | Yes. An own version that should be loaded and is not stays "not known" (ADR 0018) |
 | Q-4 | Is it right that an org with no type is not counted and makes counts incomplete? | Yes |
 | Q-5 | What volumes must be supported (A21)? | Those of TDD 0001 |
-| Q-6 | OQ-1 to OQ-4: deleted versions in counts, tree and diagram, and unknown customers as active | The model holds the data for either answer |
-| Q-7 | OQ-5: order of versions with equal or missing dates | Not decided. Ordering by version number may need number fields |
+| Q-6 | OQ-1 to OQ-4: deleted versions in counts, tree and diagram, and unknown customers as active | The model holds the data for either answer. The product decisions D13 and D18 are applied in the rules above and in TDD 0001 |
+| Q-7 | OQ-5: order of versions with equal or missing dates | Not a possible scenario (D16). No number fields are needed to order versions |
 
 ## Left to development
 

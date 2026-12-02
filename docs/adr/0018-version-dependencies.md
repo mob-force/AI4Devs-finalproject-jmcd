@@ -1,6 +1,6 @@
-# ADR 0017: Hold each declared dependency as a record that can point outside KYP
+# ADR 0018: Hold each declared dependency as a record that can point outside KYP
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-18
 

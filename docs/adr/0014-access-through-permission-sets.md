@@ -1,6 +1,6 @@
 # ADR 0014: Give access to all KYP records or none, through permission sets
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-17
 

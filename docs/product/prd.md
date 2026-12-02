@@ -52,7 +52,7 @@ An ISV partner has no quick, overall and readable answer to **"what have we buil
 | FR-01 | The overview shows the number of the partner's 2GP managed packages and lists each one by name and namespace. Other package types are not counted. With no package, it shows 0 and says that there are none | Must | In | G1; Q1 |
 | FR-02 | For each package, the overview shows the number and creation date of its latest promoted version and of its latest beta version, the latest being the most recently created of its kind **[A13]**. When a package has no version of one kind, the overview says so | Must | In | G1; Q1 |
 | FR-03 | For each package, the overview shows a chart comparing by number of active customers its promoted versions and any other version with a current installation, with the number written for each version, and says how many beta versions are not shown. It also shows the package's total of distinct active customers, which can be lower than the sum of the versions. With no active customer, it says so | Must | In | G3, G4; Q2 |
-| FR-04 | From the overview, the user can open any package, and any version shown on it | Must | In | G4 |
+| FR-04 | Every package and version shown on the overview is a link to its own detail page. The detail page is the standard Salesforce page of the record, with no customization **[D14]**. The customization of each page belongs to the requirements of its feature | Must | In | G4 |
 
 ### F2: Package
 
@@ -74,8 +74,8 @@ An ISV partner has no quick, overall and readable answer to **"what have we buil
 
 | ID | Requirement | Priority | MVP | Supports |
 |---|---|---|---|---|
-| FR-11 | The version page shows a diagram of the version and the package versions it depends on, as declared for that version **[A19]**, each with package name and version number. When none is declared, it says that there are no dependencies | Must | In | G2, G4; Q4 |
-| FR-12 | The package page shows the same diagram for the latest promoted version of the package, or for the latest beta version when none is promoted, and says which version it shows **[A18]** | Must | In | G2, G4 |
+| FR-11 | A dependencies page shows a diagram of a package version and the package versions it depends on, as declared for that version **[A19]**, each with package name and version number. When none is declared, it says that there are no dependencies. The page opens in the two ways of **[D15]** | Must | In | G2, G4; Q4 |
+| FR-12 | When the user chooses a package on the dependencies page without choosing a version, the page shows the diagram for the latest promoted version of the package, or for the latest beta version when none is promoted, and says which version it shows **[A18]** | Must | In | G2, G4 |
 | FR-13 | A dependency on a package that is not one of the partner's own appears in the diagram, marked as external, with whatever identifies it. It is never left out | Must | In | G2; Q4 |
 
 ### F5: Version hierarchy
@@ -90,9 +90,9 @@ An ISV partner has no quick, overall and readable answer to **"what have we buil
 
 | ID | Requirement | Priority | MVP | Supports |
 |---|---|---|---|---|
-| FR-17 | An org with no known customer **[A14]** is listed with its org details and "Customer unknown" as its customer. It is not added to any customer count and never left out. Wherever active customers per version are shown, the number of production orgs with an unknown customer on that version is shown too | Must | In | G3; Q2, Q3 |
+| FR-17 | An org with no known customer **[A14]** is listed with its org details and "Customer unknown" as its customer, and is shown as active by default **[D18]**. It is not added to any customer count and never left out. Wherever active customers per version are shown, the number of production orgs with an unknown customer on that version is shown too | Must | In | G3; Q2, Q3 |
 | FR-18 | Only current installations are counted and listed | Must | In | G3; Q2, Q3 |
-| FR-19 | Deleted packages and versions are left out of lists, counts, the tree and "latest". A deleted version that still has current installations stays on its package page and keeps its version page, marked as deleted in both **[A17]** | Must | In | G1, G3; Q1, Q2, Q3 |
+| FR-19 | Deleting is logical, never physical: no record is removed from KYP's data, it is flagged as deleted. A deleted package or version is processed like any other, in lists, counts, the tree, diagrams and "latest", and is highlighted as deleted. A version with a current installation cannot be deleted **[D13]** | Must | In | G1, G3; Q1, Q2, Q3 |
 | FR-20 | When information cannot be shown, for example for lack of permission or because a value is missing, KYP says what is not available. It does not present it as zero, as "none" or as an empty list | Must | In | G1, G2, G3; Q1 to Q4 |
 
 ### Requirements outside the MVP
@@ -120,7 +120,7 @@ An ISV partner has no quick, overall and readable answer to **"what have we buil
 | NFR-05 | **Response time:** each view shows its content within 10 seconds with the acceptance test data **[A21]** | Should | In | G4 |
 | NFR-06 | **Readable:** every element of a chart or diagram is labelled with text, and promoted or beta, production or sandbox and deleted are not shown by colour alone | Should | In | G4 |
 | NFR-07 | **View only:** KYP's features create, change and delete no package, version, customer or licence information, and start no operation in a subscriber org **[D5]**. Loading data by hand is not one of these features **[D12]** | Must | In | G1 to G3: seeing the state never changes it |
-| NFR-08 | **Access:** only users to whom the partner grants access can see information in KYP | Must | In | G4: customer information can be offered inside Salesforce without being open to every user |
+| NFR-08 | **Access:** KYP is a Salesforce application, and access to that application is the first control: only users to whom the partner grants access can see information in KYP **[D14]** | Must | In | G4: customer information can be offered inside Salesforce without being open to every user |
 | NFR-09 | **Privacy:** customer, org and licence information is not sent outside the partner's Salesforce orgs **[A22]** | Must | In | G4: the picture stays inside Salesforce **[D7]** |
 
 ## MVP scope
@@ -136,7 +136,7 @@ An ISV partner has no quick, overall and readable answer to **"what have we buil
 | F5: Version hierarchy | FR-14 to FR-16 | Q4 |
 | All features | FR-17 to FR-20, NFR-01 to NFR-09 | Q1 to Q4 |
 
-The scope is sized for at most 5 user stories (KYP-10): one per feature, with the rules that apply to every feature and the non-functional requirements as acceptance criteria of those stories. If the scope has to shrink, the Should requirements are the first candidates to move out, by changing this document.
+The scope is sized for at most 5 [user stories](user-stories.md) (KYP-10): one per feature, with the rules that apply to every feature and the non-functional requirements as acceptance criteria of those stories. Links to the detail pages belong to the first story, which delivers them with the standard pages. Each later story customizes its own page **[D14]**. If the scope has to shrink, the Should requirements are the first candidates to move out, by changing this document.
 
 ### Out of scope
 
@@ -148,6 +148,7 @@ The scope is sized for at most 5 user stories (KYP-10): one per feature, with th
 ### Constraints
 
 - KYP is free **[D1]**.
+- It is a Salesforce application, and access to the application is the first control **[D14]**.
 - It is used inside Salesforce **[D7]**. Which org it runs in and how a partner installs it are open.
 - Its data is loaded by hand, to check that KYP works as expected. The data model holds everything the requirements show **[D12]**.
 - It describes one org, the partner's Dev Hub, with the License Management App in that same org **[D4]**. This matters once data is synchronised (FR-29).
@@ -157,6 +158,7 @@ The scope is sized for at most 5 user stories (KYP-10): one per feature, with th
 
 1. Check in the data model design that it holds everything the requirements show **[D12]**.
 2. Check that the acceptance test data can be loaded by hand **[A12]**.
+3. Revisit the [user stories](user-stories.md) once the technical design has been confirmed **[D17]**.
 
 ## Success metrics
 
@@ -200,6 +202,44 @@ Decisions taken after the [idea](idea.md#product-decisions). The trade-offs and 
 - **Trade-offs:** KYP shows only what has been loaded, so it is as current and complete as that data. The MVP does not show that the information can be obtained from a partner's org, and a partner could only use it with real data by entering it by hand. For the MVP, "correct" in **[D6]** means matching the loaded data, and **[D4]** matters once data is synchronised.
 - **Rejected:** synchronising data in the MVP.
 
+### D13: Deleting is logical
+
+- **Decision:** nothing is physically removed from KYP's data. A deleted package or version is flagged as deleted, processed like any other record in lists, counts, the tree, diagrams and "latest", and highlighted as deleted (FR-19). A package version with a current installation cannot be deleted.
+- **Why:** the history of a package stays complete, and the special cases of deleted versions that are still installed disappear.
+- **Trade-offs:** counts and "latest" include deleted records, so a deleted version can still be the latest of its kind. A deleted record is flagged in text and not by colour alone (NFR-06).
+- **Rejected:** leaving deleted records out of lists, counts, the tree and "latest" (the earlier wording of FR-19).
+
+### D14: KYP is a Salesforce application with standard detail pages
+
+- **Decision:** KYP is a Salesforce application, and access to the application is the first control (NFR-08). Every package and version shown in a view links to its detail page. The detail pages also open from the application's tabs and from the links in other detail pages. The first story delivers them as the standard Salesforce pages, without customization, and each later story customizes its own page.
+- **Why:** it is how Salesforce works: every record has a detail page and an application has tabs. The overview can be delivered first with every link working, and the customization of a page stays in the story about it.
+- **Trade-offs:** the first version of each page is not tailored.
+- **Rejected:** delivering each link with the story of the page it opens (the earlier wording).
+
+### D15: The dependencies page opens in two ways
+
+- **Decision:** the dependencies page opens (a) from its tab in the application menu, with no package chosen, and shows the latest promoted version once a package is chosen (FR-12), and (b) from a dedicated link in the detail page of a version, with the package and the version already filled in. In both cases its information is loaded in the application.
+- **Why:** the user can look for the dependencies of any version, or go straight from the version they are reading.
+- **Trade-offs:** the diagram is on a page of its own, no longer on the version page and the package page.
+- **Rejected:** the diagram on the package page and on the version page (the earlier FR-11 and FR-12).
+
+### D16: The creation date of a version is when the version was created
+
+- **Decision:** the creation date used to find the latest version and to order versions (FR-02, FR-06, FR-12) is the date when the version was created, not when its record was created in KYP. Two versions of a package cannot have the same creation date.
+- **Why:** data is loaded by hand **[D12]**, so the date of the record says nothing about the version. A unique date gives one order and one latest.
+- **Trade-offs:** the data model has to hold the date and keep it unique for each package, and the test data has to respect it.
+
+### D17: The user stories are revisited after the technical design
+
+- **Decision:** once the technical design is confirmed, the user stories are reviewed and changed where it requires.
+- **Why:** the stories and the decisions above were written before any design.
+
+### D18: A customer that is unknown is active by default
+
+- **Decision:** an org with no known customer is shown as active (FR-17). It is still added to no customer count.
+- **Why:** with no customer known, KYP cannot say that the installation is not in use.
+- **Trade-offs:** the row says active while the customer counts do not include it, so the number of orgs with an unknown customer is shown beside the counts.
+
 ## Assumptions
 
 All the assumptions below were validated on 2026-11-28 by the criteria of the human Product Owner, **Jesús Manuel Cantero** **[D11]**. This is their judgement, not user research or a test: the notes say what has still not been checked.
@@ -219,7 +259,7 @@ The full wording is in the [idea](idea.md#assumptions-not-yet-validated).
 | A8 | Answering these questions today takes noticeably longer than the target | Product as a whole | Validated by the criteria of the human Product Owner | Not timed |
 | A10 | The information can be obtained inside Salesforce | FR-29 | Validated by the criteria of the human Product Owner | Not needed for the MVP **[D12]**. To check before data sync |
 | A12 | The acceptance test data can be set up | NFR-01 | Validated by the criteria of the human Product Owner | To be loaded by hand **[D12]** |
-| A13 | "Latest" means most recently created | FR-02, FR-12 | Validated by the criteria of the human Product Owner | A patch of an older version created after a newer one counts as the latest |
+| A13 | "Latest" means most recently created | FR-02, FR-12 | Validated by the criteria of the human Product Owner | A patch of an older version created after a newer one counts as the latest. The date is when the version was created, not when its record was **[D16]** |
 
 ### Added by this document
 
@@ -227,7 +267,7 @@ The full wording is in the [idea](idea.md#assumptions-not-yet-validated).
 |---|---|---|---|---|
 | A14 | The customer of an org, for a package, is the company that the partner has linked to the licence of that org for that package. Without that link, the customer is unknown | FR-03, FR-06, FR-07, FR-09, FR-10, FR-17 | Validated by the criteria of the human Product Owner | Not chosen: the company name given at installation. The share of linked orgs is to be checked before data sync |
 | A16 | Every production org with a current installation counts, whatever its org status or licence status. The partner's own production orgs also count if they are linked to a customer | FR-03, FR-06, FR-07, FR-09, FR-10 | Validated by the criteria of the human Product Owner | Not chosen: leaving out inactive, trial, demo or internal orgs |
-| A17 | Deleted packages and versions are treated as in FR-19 | FR-19 | Validated by the criteria of the human Product Owner | |
+| A17 | Deleted packages and versions are treated as in FR-19 | FR-19 | Validated by the criteria of the human Product Owner, and restated on 2026-12-02 **[D13]** | |
 | A18 | One version's dependencies, as chosen in FR-12, are a useful dependency view for a package | FR-12 | Validated by the criteria of the human Product Owner | Not chosen: combining all versions, or letting the user choose |
 | A19 | The dependencies declared for a version answer "which packages does it depend on". KYP does not work out further indirect dependencies | FR-11, FR-12, FR-13 | Validated by the criteria of the human Product Owner | Not tried with a version that has indirect dependencies |
 | A21 | 10 seconds per view is an acceptable response time | NFR-05 | Validated by the criteria of the human Product Owner | Not measured. The data volumes to support are not defined |

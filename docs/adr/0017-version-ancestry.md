@@ -1,6 +1,6 @@
-# ADR 0016: Model ancestry as a lookup to the immediate ancestor, with "no ancestor" stated explicitly
+# ADR 0017: Model ancestry as a lookup to the immediate ancestor, with "no ancestor" stated explicitly
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-18
 
@@ -12,7 +12,7 @@ In the source, `Package2Version.AncestorId` is empty for a root, and Salesforce'
 
 ## Decision
 
-1. `Package_Version__c` has an optional lookup to itself, `Ancestor_Version__c` (its type and delete rule follow [ADR 0015](0015-lookup-relationships.md)).
+1. `Package_Version__c` has an optional lookup to itself, `Ancestor_Version__c` (its type and delete rule follow [ADR 0016](0016-lookup-relationships.md)).
 2. A checkbox, `Has_No_Ancestor__c`, off by default, is the explicit statement that the version has none. It is read as follows:
 
 | `Ancestor_Version__c` | `Has_No_Ancestor__c` | Meaning |
