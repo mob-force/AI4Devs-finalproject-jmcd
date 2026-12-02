@@ -84,3 +84,6 @@ What was decided.
 | [0018](0018-version-dependencies.md) | Hold each declared dependency as a record that can point outside KYP | Adopted |
 | [0019](0019-customers-on-installations.md) | Relate customers to subscriber orgs through installations, and derive who is active | Adopted |
 | [0020](0020-source-identifiers.md) | Key loaded records on 15-character Salesforce IDs, and installations on org and package | Adopted |
+| [0021](0021-one-read-operation-per-component.md) | Give each UI component one read operation shaped on what it shows | Adopted |
+| [0022](0022-availability-status-and-error-codes.md) | Report missing information as a status in the response, and raise errors only when a request cannot be answered | Adopted |
+| [0023](0023-response-classes.md) | Return responses as top-level Apex classes named `<Name>Response` and `<Name>Data` | Adopted |

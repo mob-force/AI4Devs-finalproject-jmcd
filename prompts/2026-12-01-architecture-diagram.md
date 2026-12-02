@@ -50,3 +50,49 @@ Q-7    OQ-5: order of versions with equal or missing dates    Not a possible sce
 
 If the ADR of the branch are not changed as part of those questions changed to adopted. Any reference a proposed document that are now adopted on the main branch need to be changed
 ```
+
+## Prompt 5
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-19, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
+## Prompt 6
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
+
+## Prompt 7
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+Review docs/architecture/tdd/0003-api-specification.md and answer in the format your instructions require.
+```
+
+## Prompt 8
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+for the branch docs/KYP-19-api-specification update the adr numbers as given branch mergin they could be out of date
+```
+
+## Prompt 9
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+In the document docs/architecture/tdd/0003-api-specification.md solve the following questions
+(Q-1 to Q-8 of its open questions table: deleted versions with current installations, deleted package, page of a deleted record, deleted ancestor and tree, unknown customer active, dependency on a deleted version, equal or missing creation dates, volumes of TDD 0001)
+```
