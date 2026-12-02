@@ -1,6 +1,6 @@
 # ADR 0013: Views read only KYP's custom objects, which the MVP loads and refreshes by hand
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-17
 

@@ -1,6 +1,6 @@
 # ADR 0012: Build the UI with Lightning web components and base components, without third-party libraries
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-17
 

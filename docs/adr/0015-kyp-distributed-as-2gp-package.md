@@ -1,6 +1,6 @@
 # ADR 0015: Distribute KYP as a 2GP package installed in the partner's org
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-02
 - **Ticket:** KYP-17
 
