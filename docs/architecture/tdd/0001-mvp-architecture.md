@@ -1,6 +1,6 @@
 # TDD 0001: Architecture and components of the KYP MVP
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-17
 

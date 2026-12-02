@@ -52,4 +52,4 @@ The statuses are those of ADRs (`docs/adr/README.md`). A TDD stays `Proposed` wh
 
 | TDD | Title | Status |
 |---|---|---|
-| [0001](0001-mvp-architecture.md) | Architecture and components of the KYP MVP | Proposed |
+| [0001](0001-mvp-architecture.md) | Architecture and components of the KYP MVP | Adopted |
