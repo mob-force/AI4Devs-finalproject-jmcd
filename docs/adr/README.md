@@ -79,3 +79,8 @@ What was decided.
 | [0013](0013-views-read-kyp-objects-loaded-by-hand.md) | Views read only KYP's custom objects, which the MVP loads and refreshes by hand | Adopted |
 | [0014](0014-access-through-permission-sets.md) | Give access to all KYP records or none, through permission sets | Adopted |
 | [0015](0015-kyp-distributed-as-2gp-package.md) | Distribute KYP as a 2GP package installed in the partner's org | Adopted |
+| [0016](0016-lookup-relationships.md) | Relate KYP objects with lookups only, and block the deletion of referenced records | Adopted |
+| [0017](0017-version-ancestry.md) | Model ancestry as a lookup to the immediate ancestor, with "no ancestor" stated explicitly | Adopted |
+| [0018](0018-version-dependencies.md) | Hold each declared dependency as a record that can point outside KYP | Adopted |
+| [0019](0019-customers-on-installations.md) | Relate customers to subscriber orgs through installations, and derive who is active | Adopted |
+| [0020](0020-source-identifiers.md) | Key loaded records on 15-character Salesforce IDs, and installations on org and package | Adopted |
