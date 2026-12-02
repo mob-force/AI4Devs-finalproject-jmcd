@@ -69,17 +69,48 @@ Apply the required changes, commit the changes and push it to github
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-17, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+For the open questions of the document docs/architecture/tdd/0001-mvp-architecture.md in the branch docs/KYP-17-architecture-diagram these are the answers
+Q-1    What volumes must be supported (A21)? Dozen of packages with no more than 20 version each with 100 customers and 300 orgs.
+Q-2    Which org does KYP run in, and how is it installed (D7)? KYP will run in customer orgs installed via 2GP package
+Q-3    FR-09 asks for the commit. Is the tag an acceptable source, or may the commit stay empty (RK-1)? How commit will be fill in will be decided later in future phases of the project
+Q-4    Is access to all KYP data or none enough (ADR 0014)? For the MVP it's
+Q-5    Is an indented tree readable enough for long ancestry chains (ADR 0012)? It's for now, if during development and testing it's not enough alterantive option can be considered
+Q-6    OQ-1 to OQ-5 of the user stories are still open and decide rules in the Domain classes. Those questions are answered in the open questions section of the branch of the user stories
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
 
 ### **2.2. Descripción de componentes principales:**
 
 **Prompt 1:**
 
-**Prompt 2:**
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-11-28-aaf-agents.md))
 
-**Prompt 3:**
+```text
+In the patterns on architectural principles include:
+- the use of singleton in services, selectors and triggerHandler
+- use the newinstance patter for UOW 
+- Triggerhandler needs to be disable by custom settings
+- Unit test will requier mocks to only test the responsability of each level
+Update any other document related 
+```
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
 
@@ -119,9 +150,28 @@ Apply the required changes, commit the changes and push it to github
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-18, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
-**Prompt 3:**
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+For the open questions of the document docs/architecture/tdd/0002-data-model.md in the branch docs/KYP-18-data-model these are the answers
+Q-1    Is the version tag an acceptable source of the commit (TDD 0001, Q-3 and RK-1)?    Yes; empty when the tag holds none
+Q-2    Who is the customer when the licences of an org for a package name different accounts?    Unknown (L-6)
+Q-3    Is a dependency on a partner's own package that KYP does not load, such as a first-generation one, marked as external?    Yes. An own version that should be loaded and is not stays "not known" (ADR 0017)
+Q-4    Is it right that an org with no type is not counted and makes counts incomplete?    Yes
+Q-5    What volumes must be supported (A21)?    Those of TDD 0001
+Q-6    OQ-1 to OQ-4: deleted versions in counts, tree and diagram, and unknown customers as active    The model holds the data for either answer
+Q-7    OQ-5: order of versions with equal or missing dates    Not a possible scenario
+
+If the ADR of the branch are not changed as part of those questions changed to adopted. Any reference a proposed document that are now adopted on the main branch need to be changed
+```
 
 ---
 
@@ -129,9 +179,28 @@ Apply the required changes, commit the changes and push it to github
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-19, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+Review docs/architecture/tdd/0003-api-specification.md and answer in the format your instructions require.
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+```text
+In the document docs/architecture/tdd/0003-api-specification.md solve the following questions
+(Q-1 to Q-8 of its open questions table: deleted versions with current installations, deleted package, page of a deleted record, deleted ancestor and tree, unknown customer active, dependency on a deleted version, equal or missing creation dates, volumes of TDD 0001)
+```
 
 ---
 
@@ -145,9 +214,36 @@ Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-11-29-mvp-user-s
 pick up the ticket KYP-10, move it to in-progress, create a branch and implement it
 ```
 
+
 **Prompt 2:**
 
-**Prompt 3:**
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-02-user-stories-answers.md))
+
+```text
+Apply the following changes to the user stories and the replies for the open questions:
+
+- Due the way Salesforce works the OverView of all stories should suppport the opening of the link of all the elements with their own detail page, but without any customization. View customization of each element of the page should be own by the story created for that.
+- The mention of delete elements in the app should be consider as logical deletion, not phisical. No elements should be remove from the the database, they shouyld be flagged as deleted
+- Detailed pages should be accesses  from the links in the overview page an other detail page but also for the tab of the Salesforce application
+- The application would be a Salesforce application that would be the first point of secuirze the access to the application
+- Dependencies page should be open in two ways
+  - From the tab in the app menu: empty package and laterst promoted version. The information is loaded in the app 
+  - From a dedicated link in the detail package version: package and version are fill in and the information is loaded in the app
+- Revist user stories once the technical design has bee confirmed
+- Open questions:
+  - A deleted version that still has current installations stays on its package and version pages. Does it appear in the overview chart, and does a customer whose only production installation is on it count in the package's total, and show as active on the package page? [D3] counts it as installed, while FR-19 leaves deleted versions out of counts. What happens when its package is deleted too?
+    - Packate version cannot be deleted if it has current installation
+  - How does the tree show a version whose immediate ancestor is deleted, which has an ancestor and so is not a root? What does its version page name? Where does the version page of a deleted version lead, as FR-15 asks for the tree with it highlighted and FR-19 leaves it out of the tree? 
+    - Phisical deletion is not allowed. Logic deletion records should be highlighted as deleted, but they should process as any other record
+  - For an org with an unknown customer, what is shown as whether the customer is active?
+    - unknown customers are active by default
+  - Does a dependency on a deleted version appear in the diagram, and is it marked as deleted? FR-19 does not mention diagrams
+    - Yes
+  - Which version is the latest, and in which order are versions listed, when creation dates are equal or missing? [A13]
+    - Creation date should be the one when the version was created and not wehn the record was crated. That date cannot be the same
+  - Is the proposed priority order, US-01 to US-05, right?
+    - Yes
+```
 
 ---
 
@@ -155,9 +251,13 @@ pick up the ticket KYP-10, move it to in-progress, create a branch and implement
 
 **Prompt 1:**
 
-**Prompt 2:**
+Claude Code, Claude Sonnet 5.5 (sesión de KYP-48, [PR #23](https://github.com/mob-force/AI4Devs-finalproject-jmcd/pull/23))
 
-**Prompt 3:**
+```text
+Using docs/product/user-stories.md create an epice per each story and using all the architecture docs and adr add the tasks of each epic splitted by backend, frontend and data model, only when it's possible
+```
+
+Resultado: las épicas KYP-24 a KYP-28 y sus tareas KYP-29 a KYP-47.
 
 ---
 
