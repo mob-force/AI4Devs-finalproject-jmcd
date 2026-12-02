@@ -86,3 +86,13 @@ Review docs/architecture/tdd/0003-api-specification.md and answer in the format 
 ```text
 for the branch docs/KYP-19-api-specification update the adr numbers as given branch mergin they could be out of date
 ```
+
+## Prompt 9
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+In the document docs/architecture/tdd/0003-api-specification.md solve the following questions
+(Q-1 to Q-8 of its open questions table: deleted versions with current installations, deleted package, page of a deleted record, deleted ancestor and tree, unknown customer active, dependency on a deleted version, equal or missing creation dates, volumes of TDD 0001)
+```

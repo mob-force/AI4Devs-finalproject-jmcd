@@ -71,7 +71,7 @@ Booleans, statuses and the other `UPPER_SNAKE_CASE` values are always filled. An
 | Property | Empty means |
 |---|---|
 | `branchName`, `commitReference` | Nothing to show (AC-3.6) |
-| `customerName` with `CUSTOMER_UNKNOWN` | The customer is unknown (A14) |
+| `customerName` with `isCustomerUnknown` on | The customer is unknown (A14) |
 | `LatestVersionData.versionData` with `AVAILABLE` | There is no version of that kind |
 | `VersionDependenciesResponse.versionData` with `versionStatus` `AVAILABLE` (O6) | The package has no version to show |
 | `AncestryData.ancestor` | Read `state` |
@@ -112,9 +112,9 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `packageStatus` | `String` | Status of the two fields below | P |
 | `packageData` | `PackageData` | The package | P |
 | `description` | `String` | `Description__c` | P |
-| `promotedVersionCount`, `betaVersionCount` | `CountData` | Versions not deleted | P, V |
-| `versionsStatus` | `String` | Status of `versions`. `INCOMPLETE` also when I fails or exceeds its bound, as deleted versions to keep may then be unknown | P, V |
-| `versions` | `List<VersionActivityData>` | Versions not deleted, and deleted ones with a current installation | P, V |
+| `promotedVersionCount`, `betaVersionCount` | `CountData` | Versions, deleted ones included (D13) | P, V |
+| `versionsStatus` | `String` | Status of `versions`. `INCOMPLETE` also when I fails or exceeds its bound | P, V |
+| `versions` | `List<VersionActivityData>` | All versions of the package, deleted ones flagged (D13) | P, V |
 | `customersStatus` | `String` | Status of the two lists below | P, V, I |
 | `customers` | `List<CustomerData>` | Each customer with a current installation, once | P, V, I |
 | `unknownCustomerOrgs` | `List<PackageOrgData>` | Current installations with no customer | P, V, I |
@@ -122,7 +122,7 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `packagesStatus` | `String` | Status of `packages` | P |
 | `packages` | `List<PackageData>` | Counted packages, to narrow by | P |
 | `versionsStatus` | `String` | Status of `versions` | P, V |
-| `versions` | `List<VersionData>` | Versions not deleted, of counted packages | P, V |
+| `versions` | `List<VersionData>` | Versions of counted packages, deleted ones flagged (D13) | P, V |
 | **`VersionSummaryResponse`** (O4) | | | |
 | `versionStatus` | `String` | Status of the version fields below | V |
 | `versionData` | `VersionData` | The version | V |
@@ -138,7 +138,7 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `dependencies` | `List<DependencyData>` | Declared dependencies only (A19) | V, D (O6: also P) |
 | **`VersionTreeResponse`** (O7) | | | |
 | `nodesStatus` | `String` | Status of `nodes` | P, V |
-| `nodes` | `List<TreeNodeData>` | A flat list, one per version not deleted | P, V |
+| `nodes` | `List<TreeNodeData>` | A flat list, one per version, deleted ones flagged (D13) | P, V |
 
 ### Shared types
 
@@ -153,7 +153,7 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `versionId`, `versionNumber` | `Id`, `String` | `Id`, `Name` of `Package_Version__c` |
 | `packageId`, `packageName` | `Id`, `String` | Its package |
 | `isPromoted` | `Boolean` | `Is_Promoted__c`; off is beta |
-| `isDeleted` | `Boolean` | The version or its package is marked deleted |
+| `isDeleted` | `Boolean` | `Is_Deleted__c` of the version. Its package has its own flag in `PackageData` |
 | `createdDate` | `Datetime` | `Source_Created_Date__c` |
 | **`VersionActivityData`** | | |
 | `versionData` | `VersionData` | A version |
@@ -162,8 +162,8 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `packageData` | `PackageData` | Needs P |
 | `latestPromoted`, `latestBeta` | `LatestVersionData` | Needs P, V |
 | `activeCustomers` | `CountData` | Distinct over the package. Needs P, V, I |
-| `chartStatus`, `chart` | `String`, `List<VersionActivityData>` | Promoted versions not deleted, and any other not deleted with a current installation. Needs P, V, I |
-| `betaVersionsNotShown` | `CountData` | Beta versions not deleted and not in `chart`. Needs P, V, I |
+| `chartStatus`, `chart` | `String`, `List<VersionActivityData>` | Promoted versions, and any other with a current installation, deleted ones flagged (D13). Needs P, V, I |
+| `betaVersionsNotShown` | `CountData` | Beta versions not in `chart`. Needs P, V, I |
 | **`LatestVersionData`** | | |
 | `status`, `versionData` | `String`, `VersionData` | The latest of a kind |
 | **`CustomerData`** | | |
@@ -174,9 +174,10 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `orgId` | `String` | `Subscriber_Org__c.Source_Id__c` |
 | `orgName`, `orgType`, `orgStatus` | `String` | `Org_Name__c`, `Org_Type__c` (`Production` or `Sandbox`), `Org_Status__c` |
 | `customerName` | `String` | `Customer_Name__c` |
-| `customerActivity` | `String` | On the version: `ACTIVE`, `NOT_ACTIVE`, `NOT_AVAILABLE` or `CUSTOMER_UNKNOWN` |
+| `customerActivity` | `String` | On the version: `ACTIVE`, `NOT_ACTIVE` or `NOT_AVAILABLE`. An org with no known customer is `ACTIVE` (D18) |
+| `isCustomerUnknown` | `Boolean` | No customer is linked to the org for the package (A14). Always filled |
 | **`PackageOrgData`** | | |
-| `versionData`, `orgData` | `VersionData`, `OrgData` | An org with no known customer and the version it runs. Its `customerActivity` is `CUSTOMER_UNKNOWN` |
+| `versionData`, `orgData` | `VersionData`, `OrgData` | An org with no known customer and the version it runs. Its `isCustomerUnknown` is on and its `customerActivity` `ACTIVE`, and it adds to no customer count (D18) |
 | **`AncestryData`** | | |
 | `state`, `ancestor` | `String`, `VersionData` | `HAS_ANCESTOR` (with `ancestor`), `NO_ANCESTOR` or `NOT_AVAILABLE` |
 | **`DependencyData`** | | |
@@ -192,8 +193,8 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 
 The Domain classes apply [How derived values are read](0002-data-model.md#how-derived-values-are-read) (TDD 0002). The contract adds:
 
-- **Order:** versions, in every list of them, by creation date, newest first, empty dates last, equal ones by `Source_Id__c`. Packages by name; customers and orgs by customer name (unknown last), then org name; dependencies by package name, then identifier.
-- **Latest** (O1, O6): the first of its kind in that order, among versions not deleted. It is `INCOMPLETE` when a version of that kind has no date or the first two share one.
+- **Order:** versions, in every list of them, by creation date, newest first. The date is unique for each package (D16), so no rule for equal or empty dates is needed. Packages by name; customers and orgs by customer name (unknown last), then org name; dependencies by package name, then identifier.
+- **Latest** (O1, O6): the first of its kind in that order, deleted versions included (D13).
 - **O6 version:** the latest promoted, or the latest beta when there is no promoted one. `versionStatus` is that of this choice. With no version, `dependencies` is null with `NOT_AVAILABLE` and the component says only that there is no version to show.
 - **Org with no type:** each count it could change is `INCOMPLETE` (TDD 0002). A customer with no current production installation in scope, but one in an org with no type, has `customerActivity` `NOT_AVAILABLE`.
 - **Incomplete installations:** a `customerActivity` that would be `NOT_ACTIVE` is `NOT_AVAILABLE`, as a missing row could make the customer active.
@@ -203,9 +204,8 @@ The Domain classes apply [How derived values are read](0002-data-model.md#how-de
 
 | `placement` | When | `parentVersionId` |
 |---|---|---|
-| `CHILD` | The ancestor is a node of this list | Filled |
+| `CHILD` | The ancestor is a node of this list, deleted or not (D13) | Filled |
 | `ROOT` | The version has no ancestor | Empty |
-| `ANCESTOR_DELETED` | The ancestor is deleted | Empty |
 | `ANCESTOR_NOT_AVAILABLE` | The ancestor is not known (AC-5.5) | Empty |
 | `UNPLACEABLE` | The version is on an ancestry cycle, or its ancestor is not among the versions read for the package | Empty |
 
@@ -279,7 +279,7 @@ Invented data. `«billing»`, `«B1»`, `«B2»`, `«B3»` and `«C1»` stand fo
  "customers":[{"customerId":"a02000000000001AAA","customerName":"Northwind","customerActivity":"ACTIVE",
    "productionVersions":[«B2»],"sandboxVersions":[«B3»],"unknownOrgTypeVersions":[]}],
  "unknownCustomerOrgs":[{"versionData":«B1»,"orgData":{"orgId":"00D000000000003","orgName":"Tailspin",
-   "orgType":"Production","orgStatus":"Active","customerName":null,"customerActivity":"CUSTOMER_UNKNOWN"}}]}
+   "orgType":"Production","orgStatus":"Active","customerName":null,"customerActivity":"ACTIVE","isCustomerUnknown":true}}]}
 ```
 
 **O3**, request `{}`. The second package object is that of `«C1»`.
@@ -432,20 +432,18 @@ Assumptions. None was tried in an org.
 | AS-5 | Not verified: `Datetime` arrives as ISO 8601 text and `Id` as 18 characters; a malformed ID fails before the method runs; no response size limit applies below the heap limit |
 | AS-6 | A component can tell that it is shown again (TDD 0001) |
 
-Open questions. The contract follows the assumed answer until one is given. Q-1 to Q-7 are product decisions.
+Questions answered. None is open. Q-1 to Q-7 apply the product decisions D13, D16 and D18, which are merged in the [PRD](../../product/prd.md#product-decisions) and supersede the answers this design first assumed.
 
-| ID | Question | Assumed |
+| ID | Question | Answer |
 |---|---|---|
-| Q-1 | OQ-1: do deleted versions with current installations count? | Not in the overview (chart and total). On the package and version pages, which FR-19 names, their installations are listed and counted |
-| Q-2 | OQ-1: what happens to a deleted package? | Left out of the overview and version list. Its versions count as deleted |
+| Q-1 | OQ-1: do deleted versions with current installations count? | A version cannot be deleted if it is installed in any org (D13), so the question is moot. Deleted versions count like any other |
+| Q-2 | OQ-1: what happens to a deleted package? | Nothing special (D13). It stays in the overview and the version list, flagged `isDeleted`, and its versions are processed like any other |
 | Q-3 | What does the page of a deleted record show when no view links to it? | It is answered and marked deleted |
-| Q-4 | OQ-2: a deleted ancestor, and the tree from a deleted version | It is no node; the versions that descend directly from it are `ANCESTOR_DELETED`, not roots. The version page names it, marked deleted. From a deleted version the tree highlights nothing |
-| Q-5 | OQ-3: is an unknown customer active? | The response says `CUSTOMER_UNKNOWN`, and no active value is shown |
-| Q-6 | OQ-4: a dependency on a deleted version | Shown, marked deleted |
-| Q-7 | OQ-5: equal or missing creation dates | The order and `INCOMPLETE` rule above |
+| Q-4 | OQ-2: a deleted ancestor, and the tree from a deleted version | A deleted ancestor is a node of the tree like any other, flagged deleted, so its descendants are `CHILD` and there is no `ANCESTOR_DELETED` placement. The version page names it, marked deleted. From a deleted version the tree highlights that version, and its page leads to the tree |
+| Q-5 | OQ-3: is an unknown customer active? | Yes, by default (D18). `customerActivity` is `ACTIVE` and `isCustomerUnknown` is on. The org still adds to no customer count |
+| Q-6 | OQ-4: a dependency on a deleted version | Shown, marked deleted (D13) |
+| Q-7 | OQ-5: equal or missing creation dates | Not a possible scenario (D16). The `INCOMPLETE` rule for dates is removed |
 | Q-8 | Are the volumes of TDD 0001 enough (A21)? | Yes, so nothing is paged or filtered in Apex |
-
-The open questions of TDD 0002 on the commit, the customer, external dependencies and orgs with no type are taken as it assumes. Of TDD 0001, access to all records or none (its Q-4) is taken as ADR 0014 has it; its Q-2 (hosting org) and Q-5 (indented tree) do not change the contract.
 
 ## Left to development
 
