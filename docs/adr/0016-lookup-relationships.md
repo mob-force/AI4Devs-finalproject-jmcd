@@ -1,6 +1,6 @@
-# ADR 0015: Relate KYP objects with lookups only, and block the deletion of referenced records
+# ADR 0016: Relate KYP objects with lookups only, and block the deletion of referenced records
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-18
 

@@ -52,6 +52,6 @@ The statuses are those of ADRs (`docs/adr/README.md`). A TDD stays `Proposed` wh
 
 | TDD | Title | Status |
 |---|---|---|
-| [0001](0001-mvp-architecture.md) | Architecture and components of the KYP MVP | Proposed |
-| [0002](0002-data-model.md) | Salesforce data model of the KYP MVP | Proposed |
+| [0001](0001-mvp-architecture.md) | Architecture and components of the KYP MVP | Adopted |
+| [0002](0002-data-model.md) | Salesforce data model of the KYP MVP | Adopted |
 | [0003](0003-api-specification.md) | API of the Apex layer for the UI | Proposed |

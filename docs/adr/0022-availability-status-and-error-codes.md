@@ -1,4 +1,4 @@
-# ADR 0021: Report missing information as a status in the response, and raise errors only when a request cannot be answered
+# ADR 0022: Report missing information as a status in the response, and raise errors only when a request cannot be answered
 
 - **Status:** Proposed
 - **Date:** 2026-12-01

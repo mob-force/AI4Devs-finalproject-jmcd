@@ -1,6 +1,6 @@
-# ADR 0018: Relate customers to subscriber orgs through installations, and derive who is active
+# ADR 0019: Relate customers to subscriber orgs through installations, and derive who is active
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-18
 
@@ -11,7 +11,7 @@ A customer may have several orgs, which can be linked to it (A4 in `docs/product
 ## Decision
 
 1. `Subscriber_Org__c` and `Customer__c` have **no direct relationship**. `Package_Installation__c` points to the org, to the version installed and, optionally, to the customer. A customer's orgs are those of its installations.
-2. There is **one installation record per org and package** ([ADR 0019](0019-source-identifiers.md) gives its key). An upgrade changes its version; an uninstall turns `Is_Current__c` off. No history is kept.
+2. There is **one installation record per org and package** ([ADR 0020](0020-source-identifiers.md) gives its key). An upgrade changes its version; an uninstall turns `Is_Current__c` off. No history is kept.
 3. An unknown customer is an **empty** lookup.
 4. Active customers are **derived** when a view is opened: the distinct customers of the installations that are current and in an org whose type is production, taken per version and per package. Orgs with an unknown customer are the current production installations with no customer.
 5. A customer record exists once per account that a loaded licence links to an installation.

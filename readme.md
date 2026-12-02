@@ -149,11 +149,82 @@ El MVP tiene cinco funcionalidades:
 
 > Documenta 3 de las historias de usuario principales utilizadas durante el desarrollo, teniendo en cuenta las buenas prácticas de producto al respecto.
 
+El MVP tiene cinco historias de usuario: visión general, detalle de paquete, versiones y quién las usa, dependencias y árbol de versiones. Aquí se resumen las tres de mayor prioridad. El documento completo (en inglés), con todos los criterios de aceptación, la trazabilidad con los requisitos, las dependencias, la revisión INVEST y las preguntas abiertas, está en [docs/product/user-stories.md](docs/product/user-stories.md). El orden de prioridad es una propuesta pendiente de confirmar.
+
+**Criterios comunes a todas las historias:** todo se consulta dentro de Salesforce; cada vista muestra los datos que KYP tiene al abrirla; los resultados son completos o avisan de que no lo son; lo que no se puede mostrar se indica como no disponible, nunca como cero o lista vacía; solo se cuentan las instalaciones actuales; las versiones y los paquetes eliminados que no tienen instalaciones actuales quedan fuera de listas, recuentos, árbol y «última versión»; KYP solo consulta; solo accede quien el partner autorice; y los datos de clientes, orgs y licencias no salen de las orgs de Salesforce del partner. Con prioridad recomendable: nada depende solo del color y cada vista se muestra en menos de 10 segundos con los datos de prueba.
+
 **Historia de Usuario 1**
+
+**US-01: Visión general de todos los paquetes.** Prioridad 1. No depende de otras historias. Requisitos: FR-01 a FR-03, FR-17 a FR-20 y NFR-01 a NFR-09.
+
+*Como* Package Owner, *quiero* una visión general de todos mis paquetes gestionados 2GP con sus últimas versiones y sus clientes activos por versión, *para* ver de un vistazo qué hemos construido y quién lo está usando.
+
+Criterios de aceptación principales:
+
+- **Dado** que hay varios paquetes gestionados 2GP, **cuando** abro la visión general, **entonces** muestra cuántos son y cada uno por nombre y namespace, sin contar paquetes de otros tipos.
+- **Dado** un paquete con varias versiones promocionadas y beta, **cuando** abro la visión general, **entonces** muestra el número y la fecha de creación de la última de cada tipo, que es la creada más recientemente.
+- **Dado** un paquete con algún cliente activo, **cuando** abro la visión general, **entonces** un gráfico compara los clientes activos de sus versiones promocionadas y de cualquier otra con una instalación actual, con el número escrito, y muestra el total de clientes activos distintos.
+- **Dado** un paquete con versiones beta que no están en el gráfico, **cuando** abro la visión general, **entonces** indica cuántas no se muestran.
+- **Dado** un cliente con dos orgs de producción en la misma versión, **cuando** abro la visión general, **entonces** cuenta una vez en esa versión y una vez en el total.
+
+Casos límite:
+
+- **Dado** que no hay ningún paquete, **cuando** abro la visión general, **entonces** muestra 0 y dice que no hay ninguno.
+- **Dado** un paquete sin versión promocionada, sin beta o sin ninguna, o sin clientes activos, **cuando** abro la visión general, **entonces** lo indica.
+- **Dada** una org de producción sin cliente conocido, **cuando** abro la visión general, **entonces** no se suma a ningún cliente y se muestra cuántas hay en cada versión.
+- **Dado** que la información de clientes no se puede mostrar, **cuando** abro la visión general, **entonces** dice que no está disponible, en lugar de mostrar 0.
+
+**Medida de éxito:** en la prueba de aceptación del MVP, las preguntas de referencia 1 y 2 se responden correctamente en menos de 1 minuto cada una.
+
+**Fuera de alcance:** abrir un paquete o una versión desde la visión general (US-02 y US-03), cargar o sincronizar datos, analíticas de uso y otros tipos de paquete.
 
 **Historia de Usuario 2**
 
+**US-02: Detalle de paquete.** Prioridad 2. Depende de US-01. Requisitos: FR-04 a FR-07, FR-17 a FR-20 y NFR-01 a NFR-09.
+
+*Como* Package Owner, *quiero* una página por cada paquete con sus datos, versiones y clientes, *para* decidir qué versiones seguir soportando y qué clientes deberían actualizar.
+
+Criterios de aceptación principales:
+
+- **Dado** un paquete de la visión general, **cuando** lo selecciono, **entonces** se abre su página.
+- **Dado** un paquete, **cuando** abro su página, **entonces** muestra nombre, namespace, descripción y número de versiones promocionadas y beta.
+- **Dado** un paquete con versiones, **cuando** abro su página, **entonces** las lista de la más reciente a la más antigua, cada una con su número, tipo (promocionada o beta), fecha de creación y clientes activos.
+- **Dados** clientes con el paquete instalado en alguna org, **cuando** abro su página, **entonces** cada uno aparece una vez, con si está activo y qué versiones usa en producción y en sandbox.
+
+Casos límite:
+
+- **Dado** un cliente con el paquete solo en orgs sandbox, **cuando** abro la página, **entonces** aparece como no activo.
+- **Dada** una org sin cliente conocido, **cuando** abro la página, **entonces** se lista con sus datos como «cliente desconocido» y no se suma a ningún cliente.
+- **Dada** una versión eliminada que sigue instalada, **cuando** abro la página, **entonces** se mantiene marcada como eliminada, pero no cuenta en el número de versiones.
+- **Dado** un paquete sin versiones o sin instalaciones, **cuando** abro la página, **entonces** lo indica.
+
+**Medida de éxito:** en la prueba de aceptación del MVP, la pregunta de referencia 2 se responde correctamente en menos de 1 minuto, desde esta página o desde la visión general.
+
+**Fuera de alcance:** abrir una versión (US-03), diagrama de dependencias (US-04), árbol de versiones (US-05), vista por cliente, búsqueda y filtros por cliente u org, y cambios en paquetes, licencias u orgs.
+
 **Historia de Usuario 3**
+
+**US-03: Versiones y quién las usa.** Prioridad 3. Depende de US-01 y US-02. Requisitos: FR-04, FR-06, FR-08 a FR-10, FR-17 a FR-20 y NFR-01 a NFR-09.
+
+*Como* Package Owner, *quiero* encontrar cualquier versión y ver sus datos y los clientes y orgs que la usan, *para* saber a quién afecta cuando atiendo un caso de soporte o planifico una actualización.
+
+Criterios de aceptación principales:
+
+- **Dada** una versión mostrada en la visión general o en la página de un paquete, **cuando** la selecciono, **entonces** se abre su página.
+- **Dada** una versión, **cuando** abro su página, **entonces** muestra paquete, número completo, nombre, tipo, fecha de creación, rama y commit si existen, y clientes activos.
+- **Dadas** orgs que usan la versión, **cuando** abro su página, **entonces** una única lista tiene una fila por org con cliente, nombre, ID, tipo y estado de la org, y si el cliente está activo en esa versión.
+- (Recomendable) **Dado** que hay paquetes con versiones, **cuando** abro la lista de versiones, **entonces** muestra las no eliminadas de todos los paquetes y puedo acotarla a un paquete.
+
+Casos límite:
+
+- **Dado** un cliente que usa la versión solo en sandbox, **cuando** abro su página, **entonces** aparece como no activo en ella y no se cuenta.
+- **Dada** una versión que ninguna org usa, **cuando** abro su página, **entonces** lo indica.
+- **Dada** una org sin cliente conocido, **cuando** abro la página, **entonces** su fila muestra «cliente desconocido», no se suma a ningún cliente y se muestra cuántas orgs de producción están en ese caso.
+- **Dado** que las orgs no se pueden mostrar, **cuando** abro la página, **entonces** dice que no están disponibles, sin afirmar que ninguna la usa.
+
+**Medida de éxito:** en la prueba de aceptación del MVP, la pregunta de referencia 3 se responde correctamente en menos de 1 minuto.
+
+**Fuera de alcance:** diagrama de dependencias (US-04), ancestro y árbol de versiones (US-05), vista por cliente, búsqueda y filtros por cliente, org o número de versión, actualizaciones push y gestión de licencias.
 
 ---
 

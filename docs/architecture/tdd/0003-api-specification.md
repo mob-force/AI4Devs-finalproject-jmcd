@@ -8,27 +8,27 @@
 
 This is the contract between the Lightning web components of Know Your Package (KYP) and its Apex controllers: each operation, its input, response and errors, and the custom objects it reads. It serves FR-01 to FR-20 and NFR-01 to NFR-09 of the [PRD](../../product/prd.md).
 
-It builds on documents that are **not confirmed**:
+It builds on documents that are confirmed, except the three ADRs of this branch:
 
-- [TDD 0001](0001-mvp-architecture.md), [TDD 0002](0002-data-model.md) and ADRs [0007](../../adr/0007-apex-layering.md) and [0012](../../adr/0012-ui-lightning-web-components.md) to [0019](../../adr/0019-source-identifiers.md) are `Proposed`. The two designs are in draft pull requests #18 and #19 and have had no forum review.
-- The user stories of KYP-10 (US-01 to US-05, criteria C- and AC-, open questions OQ-) are an **unmerged draft** (draft pull request #17), cited here by ID. A product review on that pull request raised two minor points, called F1 and F2 below.
+- [TDD 0001](0001-mvp-architecture.md), [TDD 0002](0002-data-model.md) and ADRs [0012](../../adr/0012-ui-lightning-web-components.md) to [0020](../../adr/0020-source-identifiers.md) are `Adopted`. [ADR 0007](../../adr/0007-apex-layering.md) is still `Proposed`. ADRs 0021 to 0023 are written with this design and are `Proposed` with it.
+- The user stories of KYP-10 (US-01 to US-05, criteria C- and AC-, open questions OQ-) are [merged](../../product/user-stories.md) and cited here by ID. A product review on that pull request raised two minor points, called F1 and F2 below.
 
 TDD 0001 names the components, controllers and Services and leaves their inputs and outputs, which P-16 requires, to this design. Entry points only translate and call a Service (P-01 to P-03), Selectors hold the queries (P-07) and only current requirements are built (P-17).
 
 ## Options
 
-- **One operation for each component, shaped on what it shows, with typed responses:** chosen ([ADR 0020](../../adr/0020-one-read-operation-per-component.md), [ADR 0022](../../adr/0022-response-classes.md)).
-- **One operation for each page:** rejected: the package page's components would wait and fail together (ADR 0020).
-- **Operations for each object, combined in the browser:** rejected: business rules would leave the Apex layers (ADR 0020).
-- **Custom object records as responses:** rejected: derived counts and statuses do not fit them (ADR 0022).
+- **One operation for each component, shaped on what it shows, with typed responses:** chosen ([ADR 0021](../../adr/0021-one-read-operation-per-component.md), [ADR 0023](../../adr/0023-response-classes.md)).
+- **One operation for each page:** rejected: the package page's components would wait and fail together (ADR 0021).
+- **Operations for each object, combined in the browser:** rejected: business rules would leave the Apex layers (ADR 0021).
+- **Custom object records as responses:** rejected: derived counts and statuses do not fit them (ADR 0023).
 
 ## Decision
 
 | Decision | Record |
 |---|---|
-| One imperative, non-cacheable read operation per component need | [ADR 0020](../../adr/0020-one-read-operation-per-component.md), [ADR 0013](../../adr/0013-views-read-kyp-objects-loaded-by-hand.md) |
-| Availability as a status in the response; errors as two codes | [ADR 0021](../../adr/0021-availability-status-and-error-codes.md) |
-| Top-level response classes | [ADR 0022](../../adr/0022-response-classes.md) |
+| One imperative, non-cacheable read operation per component need | [ADR 0021](../../adr/0021-one-read-operation-per-component.md), [ADR 0013](../../adr/0013-views-read-kyp-objects-loaded-by-hand.md) |
+| Availability as a status in the response; errors as two codes | [ADR 0022](../../adr/0022-availability-status-and-error-codes.md) |
+| Top-level response classes | [ADR 0023](../../adr/0023-response-classes.md) |
 | Access to all records or none | [ADR 0014](../../adr/0014-access-through-permission-sets.md) |
 
 ### Views and the data each needs
@@ -51,7 +51,7 @@ TDD 0001 names the components, controllers and Services and leaves their inputs 
 - A request is an object whose property names are the parameter names [S1], such as `packageId`. The only input is one KYP record ID, or none.
 - Every operation only reads, so **repeating it is safe** (P-16).
 - A controller calls its Service, which takes any ID in a collection (P-03) and returns the response, or nothing for a record KYP does not show. Only the controller turns that into an error (P-02).
-- Record IDs in a response are those of KYP records, used to open pages. `orgId` and `requiredVersionIdentifier` are 15-character source IDs (ADR 0019).
+- Record IDs in a response are those of KYP records, used to open pages. `orgId` and `requiredVersionIdentifier` are 15-character source IDs (ADR 0020).
 - Values in `UPPER_SNAKE_CASE` below are fixed `String` constants. Components turn them into custom labels (P-26).
 
 #### Statuses
@@ -84,7 +84,7 @@ Booleans, statuses and the other `UPPER_SNAKE_CASE` values are always filled. An
 | `KYP_NOT_FOUND` | The ID is empty, or the read of the record succeeds and finds none that KYP shows: no such record, a record of another object, or one whose package is not `Managed` (FR-01, FR-24) | O2, O4 to O7 |
 | `KYP_UNEXPECTED` | Any other failure the controller can catch | All |
 
-A refused read is not an error (ADR 0021). The platform's own errors, such as a refused class or a limit exception, carry no KYP code: a component treats them as `KYP_UNEXPECTED` and never shows their content (P-16).
+A refused read is not an error (ADR 0022). The platform's own errors, such as a refused class or a limit exception, carry no KYP code: a component treats them as `KYP_UNEXPECTED` and never shows their content (P-16).
 
 ### Operations
 
@@ -181,7 +181,7 @@ All also serve NFR-03 to NFR-05 and NFR-07 to NFR-09.
 | `state`, `ancestor` | `String`, `VersionData` | `HAS_ANCESTOR` (with `ancestor`), `NO_ANCESTOR` or `NOT_AVAILABLE` |
 | **`DependencyData`** | | |
 | `requiredVersionIdentifier` | `String` | `Required_Subscriber_Version_Id__c`, always filled (FR-13) |
-| `ownership` | `String` | `OWN`, `EXTERNAL` or `NOT_AVAILABLE` (ADR 0017) |
+| `ownership` | `String` | `OWN`, `EXTERNAL` or `NOT_AVAILABLE` (ADR 0018) |
 | `packageName`, `versionNumber` | `String` | `OWN`: from the needed version. `EXTERNAL`: from the dependency record. Otherwise empty |
 | `isDeleted` | `Boolean` | On only for an own version that is deleted |
 | **`TreeNodeData`** | | |
@@ -197,8 +197,8 @@ The Domain classes apply [How derived values are read](0002-data-model.md#how-de
 - **O6 version:** the latest promoted, or the latest beta when there is no promoted one. `versionStatus` is that of this choice. With no version, `dependencies` is null with `NOT_AVAILABLE` and the component says only that there is no version to show.
 - **Org with no type:** each count it could change is `INCOMPLETE` (TDD 0002). A customer with no current production installation in scope, but one in an org with no type, has `customerActivity` `NOT_AVAILABLE`.
 - **Incomplete installations:** a `customerActivity` that would be `NOT_ACTIVE` is `NOT_AVAILABLE`, as a missing row could make the customer active.
-- **Dependencies:** with `Is_Dependency_List_Complete__c` on, `AVAILABLE`. With it off, `INCOMPLETE` if there are records and `NOT_AVAILABLE` if there are none (ADR 0017).
-- **Ancestry** (O4): as the table of [ADR 0016](../../adr/0016-version-ancestry.md).
+- **Dependencies:** with `Is_Dependency_List_Complete__c` on, `AVAILABLE`. With it off, `INCOMPLETE` if there are records and `NOT_AVAILABLE` if there are none (ADR 0018).
+- **Ancestry** (O4): as the table of [ADR 0017](../../adr/0017-version-ancestry.md).
 - **Tree placement** (O7), so that nothing is dropped and following `parentVersionId` always ends:
 
 | `placement` | When | `parentVersionId` |
@@ -392,7 +392,7 @@ FR-21 to FR-29 are outside the MVP. On **F1** (AC-5.4 tests the tree of a packag
 
 | Principle | Departure | Reason |
 |---|---|---|
-| P-23 | Two kinds of class the table does not have | [ADR 0022](../../adr/0022-response-classes.md) |
+| P-23 | Two kinds of class the table does not have | [ADR 0023](../../adr/0023-response-classes.md) |
 | P-30 | O1 and O3 read every package and version, and O1 every current installation; other filters may match most rows | As TDD 0001: FR-01 to FR-03 and FR-08 need them, at a small bounded volume |
 | P-31 | Lists are not paged | As TDD 0001: no volume requires it yet (P-17, A21) |
 
@@ -404,9 +404,9 @@ The departure of TDD 0001 from P-16 ends here.
 |---|---|---|
 | This design and TDD 0001 | `VersionDependencyService` (O6) and `VersionTreeService` also call `PackagesSelector` | A package with no version has to be told apart from one KYP does not show (AC-4.11, AC-5.4) |
 | This design and TDD 0001 | `VersionSummaryService`, `VersionDependencyService` and `VersionTreeService` also use `Packages` | Only versions of managed packages are answered |
-| This design and TDD 0001 | A status for each part and count instead of one for each data group. "Not available" also comes from the data. Installation and dependency parts are lost when the package or version read fails | TDD 0002 and ADRs 0016 and 0017 need it (ADR 0021). Those parts cannot be placed without versions |
+| This design and TDD 0001 | A status for each part and count instead of one for each data group. "Not available" also comes from the data. Installation and dependency parts are lost when the package or version read fails | TDD 0002 and ADRs 0017 and 0018 need it (ADR 0022). Those parts cannot be placed without versions |
 | This design and TDD 0001 | An empty branch or commit shows nothing, not "not available" | AC-3.6 |
-| TDD 0001 and TDD 0002 | TDD 0001 has a dependency own or external; ADR 0017 adds "not known" | The contract follows ADR 0017 |
+| TDD 0001 and TDD 0002 | TDD 0001 has a dependency own or external; ADR 0018 adds "not known" | The contract follows ADR 0018 |
 | TDD 0001 and TDD 0002 | Key of an installation | No effect: no operation returns it |
 
 ## Consequences

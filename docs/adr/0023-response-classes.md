@@ -1,4 +1,4 @@
-# ADR 0022: Return responses as top-level Apex classes named `<Name>Response` and `<Name>Data`
+# ADR 0023: Return responses as top-level Apex classes named `<Name>Response` and `<Name>Data`
 
 - **Status:** Proposed
 - **Date:** 2026-12-01

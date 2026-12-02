@@ -1,6 +1,6 @@
-# ADR 0019: Key loaded records on 15-character Salesforce IDs, and installations on org and package
+# ADR 0020: Key loaded records on 15-character Salesforce IDs, and installations on org and package
 
-- **Status:** Proposed
+- **Status:** Adopted
 - **Date:** 2026-12-01
 - **Ticket:** KYP-18
 

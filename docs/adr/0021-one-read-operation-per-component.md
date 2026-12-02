@@ -1,4 +1,4 @@
-# ADR 0020: Give each UI component one read operation shaped on what it shows
+# ADR 0021: Give each UI component one read operation shaped on what it shows
 
 - **Status:** Proposed
 - **Date:** 2026-12-01
