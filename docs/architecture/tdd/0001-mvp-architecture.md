@@ -8,11 +8,11 @@
 
 This design fixes the main building blocks of Know Your Package (KYP) inside Salesforce and how data gets from its sources to the screen. The data model and the API specification build on it.
 
-It serves FR-01 to FR-20 and NFR-01 to NFR-09 of the [PRD](../../product/prd.md), for the goal and reference questions of the [product idea](../../product/idea.md). The user stories of KYP-10 (US-01 to US-05, common criteria C-1 to C-11, open questions OQ-1 to OQ-6) are an **unmerged draft** (draft pull request #17), cited here by ID. They may change this design.
+It serves FR-01 to FR-20 and NFR-01 to NFR-09 of the [PRD](../../product/prd.md), for the goal and reference questions of the [product idea](../../product/idea.md). The user stories of KYP-10 (US-01 to US-05, common criteria C-1 to C-11) and the product decisions D13 to D18 that answer their open questions OQ-1 to OQ-6 are an **unmerged draft** (draft pull request #17), cited here by ID. They are applied to this design as the Product Owner answered them on 2026-12-02, and the stories are revisited once this design is confirmed (D17). Where the PRD of this branch still says otherwise (FR-19, FR-17, A17, A21), that draft and this design follow the answers.
 
 Constraints that shape it:
 
-- Used inside Salesforce (D7) and only shows information, about 2GP managed packages (D5).
+- Used inside Salesforce (D7), installed in the partner's org as a 2GP package ([ADR 0015](../../adr/0015-kyp-distributed-as-2gp-package.md)), and only shows information, about 2GP managed packages (D5).
 - Data is loaded by hand. Synchronisation (FR-29) is outside the MVP (D12).
 - The data described is that of one org, the partner's Dev Hub with the License Management App (LMA) in it (D4).
 - App data goes only in custom objects (P-12), Apex is layered (P-01 to P-07, [ADR 0007](../../adr/0007-apex-layering.md)) and only current requirements are built for (P-17).
@@ -35,6 +35,7 @@ KYP is a Salesforce-native, view-only application. Decisions explained elsewhere
 | Views read only KYP custom objects, loaded and refreshed by hand | [ADR 0013](../../adr/0013-views-read-kyp-objects-loaded-by-hand.md) |
 | All-or-nothing access through permission sets | [ADR 0014](../../adr/0014-access-through-permission-sets.md) |
 | Apex layers (still `Proposed`) | [ADR 0007](../../adr/0007-apex-layering.md) |
+| KYP is a 2GP package installed in the partner's org | [ADR 0015](../../adr/0015-kyp-distributed-as-2gp-package.md) |
 
 ### Components and data flows
 
@@ -51,7 +52,7 @@ flowchart LR
     loader(["Person loading data"])
     tools["Standard data<br/>loading tools"]
 
-    subgraph kyp["Know Your Package (hosting org: open, D7)"]
+    subgraph kyp["Know Your Package (2GP package installed in the partner's org)"]
         db[("KYP custom objects")]
         sel["Selectors"]
         svc["Services and<br/>Domain classes"]
@@ -135,10 +136,10 @@ Services call them (P-01). Domain classes work on the records given to them and 
 
 | Component | Responsibility | Requirements | Talks to |
 |---|---|---|---|
-| `Packages` | Which packages count: 2GP managed, deleted rules | FR-01, FR-19 | Nothing |
-| `PackageVersions` | Latest of each kind, order, counts, deleted rules, ancestry | FR-02, FR-05, FR-06, FR-12, FR-14, FR-15, FR-19 | Nothing |
-| `PackageInstallations` | Current, production or sandbox, known customer; distinct active customers per version and package; unknown production orgs | FR-03, FR-06, FR-07, FR-09, FR-10, FR-17, FR-18 | Nothing |
-| `PackageVersionDependencies` | Declared dependencies only; own or external | FR-11, FR-13 | Nothing |
+| `Packages` | Which packages count: 2GP managed. A deleted package is processed like any other and flagged as deleted (D13) | FR-01, FR-19 | Nothing |
+| `PackageVersions` | Latest of each kind and order, both by creation date, which is unique per package (D16); counts; ancestry. A deleted version stays in all of them, flagged as deleted (D13) | FR-02, FR-05, FR-06, FR-12, FR-14, FR-15, FR-19 | Nothing |
+| `PackageInstallations` | Current, production or sandbox, known customer; distinct active customers per version and package; unknown production orgs. A customer that is unknown is shown as active, and its org adds to no customer count (D18) | FR-03, FR-06, FR-07, FR-09, FR-10, FR-17, FR-18 | Nothing |
+| `PackageVersionDependencies` | Declared dependencies only; own or external. A dependency on a deleted version stays, flagged as deleted (D13) | FR-11, FR-13 | Nothing |
 | `PackagesSelector` | Reads packages | FR-01, FR-05, FR-08, FR-20, NFR-08 | `Package__c` |
 | `PackageVersionsSelector` | Reads versions with their package and ancestor | FR-02, FR-03, FR-05, FR-06, FR-08, FR-09, FR-11, FR-12, FR-14, FR-15, FR-20, NFR-08 | `Package_Version__c` |
 | `PackageVersionDependenciesSelector` | Reads dependencies with the version needed | FR-11 to FR-13, FR-20, NFR-08 | `Package_Version_Dependency__c` |
@@ -177,10 +178,11 @@ The data loading tools fill these objects.
 
 The next task designs the fields and relationship types (P-13, P-19 to P-22). Its model must:
 
-1. keep the source's creation date in its own field, as the system date is that of the load (A13);
-2. mark deleted packages and versions instead of removing them (FR-19), and hold the package type (FR-01);
+1. keep the source's creation date in its own field, as the system date is that of the load (A13). It is when the version was created and is unique for each package (D16), so the model should refuse a second version with the same date;
+2. mark deleted packages and versions instead of removing them (D13, FR-19), and hold the package type (FR-01). A version with a current installation cannot be deleted (D13): no KYP code checks loaded data (ADR 0013), so the model should refuse that load or the views report it as data that cannot be placed;
 3. tell "has no ancestor" and "declares no dependency" apart from "not known" (FR-20, US-04 AC-4.4, US-05 AC-5.5);
 4. tell a dependency on an own package from an external one, keeping whatever identifies the external one, with name and number optional (FR-13);
+   - keep the commit of a version optional: it stays empty in the MVP (Q-3);
 5. put the customer on the installation, as it depends on org and package; empty means unknown (A14, FR-17);
 6. let a reload replace the earlier state of an installation, so that an upgraded org is not counted twice (FR-18).
 
@@ -205,11 +207,11 @@ The MVP reads no standard object. A synchronisation would read these (P-12): `Pa
 
 | ID | Risk | Affects |
 |---|---|---|
-| RK-1 | No commit field was found among the version fields that the CLI library and the community app read, only branch and tag [S2] [S5] [S9]. The commit may exist only if the partner records it in the tag | FR-09 |
-| RK-2 | Package data needs an OAuth client and credentials set up by an administrator; a packaged app may lose part of that setup on installation [S7] | FR-01, FR-02, FR-09, FR-14 |
+| RK-1 | No commit field was found among the version fields that the CLI library and the community app read, only branch and tag [S2] [S5] [S9]. The commit may exist only if the partner records it in the tag. **For the MVP the commit stays empty (Q-3)**; how it is filled is decided in a later phase | FR-09 |
+| RK-2 | Package data needs an OAuth client and credentials set up by an administrator; a packaged app may lose part of that setup on installation [S7], and KYP is now a packaged app ([ADR 0015](../../adr/0015-kyp-distributed-as-2gp-package.md)) | FR-01, FR-02, FR-09, FR-14 |
 | RK-3 | The customer is known only if the partner linked the licence to an account, which comes from converting its lead [S12]. Sandbox orgs may well have no link (R-02) | FR-03, FR-07, FR-10, FR-17 |
 | RK-4 | Dependencies take one query per version, so volume needs asynchronous work (P-32). Protected versions need their keys, which KYP would have to keep as secrets (P-39). An external package's name and number may not be obtainable | FR-11 to FR-13 |
-| RK-5 | Subscriber and licence data exist only in the org that holds them, so KYP must run there or integrate across orgs (D4, FR-25). The permissions needed were not checked (A23) | FR-07, FR-10, NFR-09 |
+| RK-5 | Subscriber and licence data exist only in the org that holds them. KYP is installed in the partner's org (Q-2), so a synchronisation works if that org is the one that holds the data (D4) and needs an integration across orgs if not (FR-25). The permissions needed were not checked (A23) | FR-07, FR-10, NFR-09 |
 | RK-6 | Not known: whether an upgrade updates the same `PackageSubscriber` record, its values other than installed, and how reliably it matches a licence (the community app uses the 15-character org ID [S7]) | FR-18, P-15 |
 
 ### How a view is served
@@ -217,7 +219,8 @@ The MVP reads no standard object. A synchronisation would read these (P-12): `Pa
 - **Freshness:** components call controllers imperatively each time a view is shown, also when Lightning reuses the component; methods are not cacheable (NFR-03, [ADR 0013](../../adr/0013-views-read-kyp-objects-loaded-by-hand.md)).
 - **View only:** no DML, callout, trigger, asynchronous job, unit of work or API client in the MVP (NFR-07, NFR-09, P-17). Every operation is safe to repeat and its errors show no internal detail (P-16). Inputs and outputs are left to the API specification.
 - **Availability (FR-20):** three data groups are queried separately, so that one failing does not hide the others: packages and versions; installations with orgs and customers; dependencies. A Service reports each as shown (possibly none), not available (the query was refused or failed) or incomplete. A missing value stays empty and is shown as not available, never as zero. "Customer unknown" is said only of data that was read (FR-17). Data that cannot be placed, such as an ancestry cycle, is reported and not dropped (NFR-04).
-- **Volume (assumed, A21 sets none):** up to 50 packages, 500 versions, 2,000 dependencies and 2,000 installations. Each query has a fixed bound of at least that and detects further rows, which makes the group incomplete (NFR-04). One request reads a few thousand rows at most, with no query in a loop (P-28, P-29), and no object nears 10,000 records (P-33).
+- **Volume (answered, Q-1):** a dozen packages with at most 20 versions each, 100 customers and 300 subscriber orgs. That is about 240 versions and, if every org ran every package, 3,600 installations. The number of dependencies was not given, and 2,000 is assumed. Each query has a fixed bound with room above that (packages 50, versions 500, dependencies 2,000, installations 4,000) and detects further rows, which makes the group incomplete (NFR-04). One request reads a few thousand rows at most, with no query in a loop (P-28, P-29), and no object nears 10,000 records (P-33).
+- **Deleted records (D13):** no view or rule leaves a deleted package, version or dependency out. Each shows it highlighted as deleted, in lists, counts, charts, the tree, diagrams and "latest". Its page leads to the tree.
 - **Transactions (P-34):** each request only reads, so a failure leaves nothing behind. A load is outside KYP: one that stops leaves what it saved, and running it again is safe (P-15).
 - **Security:** `with sharing` and user mode (P-37, P-38), static SOQL (P-40), no secrets (P-39), no `global` (P-44), no external resources (NFR-09), texts in custom labels (P-26), API version 67.0 or later (P-43).
 - **Tests:** singletons and mocks as in P-46, P-49 and P-50.
@@ -233,7 +236,7 @@ The MVP reads no standard object. A synchronisation would read these (P-12): `Pa
 ## Consequences
 
 - Positive: the MVP works with no source, credential or external service, and customer data stays in the org.
-- Positive: each rule has one home, so answers to OQ-1 to OQ-5 change Domain classes and not every view.
+- Positive: each rule has one home, so a change to the rules of OQ-1 to OQ-5 changes Domain classes and not every view.
 - Positive: a later synchronisation fills the same objects without changing the views.
 - Negative: a view is only as current and complete as what was loaded, and KYP cannot tell.
 - Negative: many classes for a small application, including Services that do little more than read.
@@ -245,21 +248,23 @@ The MVP reads no standard object. A synchronisation would read these (P-12): `Pa
 
 Assumptions of this design:
 
-- **AS-1:** the volume above is enough for the MVP.
-- **AS-2:** KYP is used in desktop Lightning Experience and deployed from source to one org. The org, namespace and way of installing it are open (D7), and nothing here depends on them.
+- **AS-1:** the volume of Q-1 is enough for the MVP, and about 2,000 dependencies is enough.
+- **AS-2:** KYP is used in desktop Lightning Experience. It is packaged and installed in the partner's org (Q-2). Which of the partner's orgs holds it, and the namespace, are not decided, and nothing here depends on them.
 - **AS-3:** platform behaviour not verified: package records cannot be queried with Apex SOQL; a user-mode query without object or field access fails (only seen in a search summary [S13]); no base component draws charts; a record page can carry only custom components; standard tools upsert custom objects on an external ID.
-- **AS-4:** the draft user stories and [ADR 0007](../../adr/0007-apex-layering.md) (still `Proposed`) stay as read.
+- **AS-4:** the draft user stories and decisions D13 to D18, and [ADR 0007](../../adr/0007-apex-layering.md) (still `Proposed`), stay as read.
 
-Open questions:
+Questions answered by the Product Owner on 2026-12-02. None is open.
 
-| ID | Question |
-|---|---|
-| Q-1 | What volumes must be supported (A21)? |
-| Q-2 | Which org does KYP run in, and how is it installed (D7)? |
-| Q-3 | FR-09 asks for the commit. Is the tag an acceptable source, or may the commit stay empty (RK-1)? |
-| Q-4 | Is access to all KYP data or none enough (ADR 0014)? |
-| Q-5 | Is an indented tree readable enough for long ancestry chains (ADR 0012)? |
-| Q-6 | OQ-1 to OQ-5 of the user stories are still open and decide rules in the Domain classes |
+| ID | Question | Answer | Applied in |
+|---|---|---|---|
+| Q-1 | What volumes must be supported (A21)? | A dozen packages with at most 20 versions each, 100 customers and 300 orgs | How a view is served (volume), AS-1 |
+| Q-2 | Which org does KYP run in, and how is it installed (D7)? | In customer orgs (the partners' orgs), installed as a 2GP package | [ADR 0015](../../adr/0015-kyp-distributed-as-2gp-package.md), AS-2, RK-2, RK-5 |
+| Q-3 | FR-09 asks for the commit. Is the tag an acceptable source, or may the commit stay empty (RK-1)? | It may stay empty in the MVP. How it is filled is decided in a later phase | RK-1, data model requirement 4 |
+| Q-4 | Is access to all KYP data or none enough (ADR 0014)? | Yes, for the MVP | [ADR 0014](../../adr/0014-access-through-permission-sets.md) stays as written |
+| Q-5 | Is an indented tree readable enough for long ancestry chains (ADR 0012)? | Yes, for now. If development or testing shows it is not, another option is considered | [ADR 0012](../../adr/0012-ui-lightning-web-components.md) stays as written |
+| Q-6 | OQ-1 to OQ-5 of the user stories are still open and decide rules in the Domain classes | Answered in the user stories as D13 (deleting is logical and a deleted record is processed like any other), D16 (creation date) and D18 (unknown customer is active) | Domain classes, data model requirements 1 and 2 |
+
+The PRD of this branch still holds the earlier wording of FR-17, FR-19, A17 and A21. The decisions are recorded in the PRD by the KYP-10 branch, and the volume, installation and commit answers (Q-1 to Q-3) are still to be recorded in the product documentation.
 
 ## Left to development
 
