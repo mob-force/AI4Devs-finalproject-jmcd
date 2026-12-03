@@ -241,9 +241,32 @@ Review docs/architecture/tdd/0003-api-specification.md and answer in the format 
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0002 (modelo de datos) y los ADR 0016 a 0020. y sus ADR.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-18, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
-**Prompt 3:**
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Respuestas del Product Owner a las preguntas abiertas del modelo de datos, con la instrucción de adoptar los ADR.
+
+```text
+For the open questions of the document docs/architecture/tdd/0002-data-model.md in the branch docs/KYP-18-data-model these are the answers
+Q-1    Is the version tag an acceptable source of the commit (TDD 0001, Q-3 and RK-1)?    Yes; empty when the tag holds none
+Q-2    Who is the customer when the licences of an org for a package name different accounts?    Unknown (L-6)
+Q-3    Is a dependency on a partner's own package that KYP does not load, such as a first-generation one, marked as external?    Yes. An own version that should be loaded and is not stays "not known" (ADR 0017)
+Q-4    Is it right that an org with no type is not counted and makes counts incomplete?    Yes
+Q-5    What volumes must be supported (A21)?    Those of TDD 0001
+Q-6    OQ-1 to OQ-4: deleted versions in counts, tree and diagram, and unknown customers as active    The model holds the data for either answer
+Q-7    OQ-5: order of versions with equal or missing dates    Not a possible scenario
+
+If the ADR of the branch are not changed as part of those questions changed to adopted. Any reference a proposed document that are now adopted on the main branch need to be changed
+```
 
 ---
 
@@ -251,9 +274,34 @@ Review docs/architecture/tdd/0003-api-specification.md and answer in the format 
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0003 (especificación de la API) y los ADR 0021 a 0023. y sus ADR.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-19, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor, cuyos hallazgos fusiona el agente presidente.
+
+```text
+Review docs/architecture/tdd/0003-api-specification.md and answer in the format your instructions require.
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Resolución de las preguntas abiertas del TDD 0003.
+
+```text
+In the document docs/architecture/tdd/0003-api-specification.md solve the following questions
+(Q-1 to Q-8 of its open questions table: deleted versions with current installations, deleted package, page of a deleted record, deleted ancestor and tree, unknown customer active, dependency on a deleted version, equal or missing creation dates, volumes of TDD 0001)
+```
 
 ---
 

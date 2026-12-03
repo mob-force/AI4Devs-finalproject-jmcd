@@ -15,3 +15,17 @@ Add in the prompts.md the prompts for these sections. The prompts using the aaf-
 2.5. Seguridad
 Commit the changes and push it to github
 ```
+
+## Prompt 2
+
+- Tool: Claude Code
+- Model: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+```text
+add also the prompts for:
+3. Modelo de Datos
+Prompt 1:
+Prompt 2:
+Prompt 3:
+4. Especificación de la API
+```
