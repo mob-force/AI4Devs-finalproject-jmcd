@@ -69,41 +69,163 @@ Apply the required changes, commit the changes and push it to github
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0001 y los ADR 0012 a 0015.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-17, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor (datos, API, plataforma, seguridad y simplicidad), cuyos hallazgos fusiona el agente presidente.
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Respuestas del Product Owner a las preguntas abiertas, que el autor aplicó al diseño.
+
+```text
+For the open questions of the document docs/architecture/tdd/0001-mvp-architecture.md in the branch docs/KYP-17-architecture-diagram these are the answers
+Q-1    What volumes must be supported (A21)? Dozen of packages with no more than 20 version each with 100 customers and 300 orgs.
+Q-2    Which org does KYP run in, and how is it installed (D7)? KYP will run in customer orgs installed via 2GP package
+Q-3    FR-09 asks for the commit. Is the tag an acceptable source, or may the commit stay empty (RK-1)? How commit will be fill in will be decided later in future phases of the project
+Q-4    Is access to all KYP data or none enough (ADR 0014)? For the MVP it's
+Q-5    Is an indented tree readable enough for long ancestry chains (ADR 0012)? It's for now, if during development and testing it's not enough alterantive option can be considered
+Q-6    OQ-1 to OQ-5 of the user stories are still open and decide rules in the Domain classes. Those questions are answered in the open questions section of the branch of the user stories
+```
 
 ### **2.2. Descripción de componentes principales:**
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0001 y los ADR 0012 a 0015.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-17, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Mismo agente `aaf-author`, para la especificación de la API que detalla controllers, servicios y componentes (TDD 0003).
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-19, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor (datos, API, plataforma, seguridad y simplicidad), cuyos hallazgos fusiona el agente presidente.
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0001 y los ADR 0012 a 0015.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-17, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
-**Prompt 3:**
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor (datos, API, plataforma, seguridad y simplicidad), cuyos hallazgos fusiona el agente presidente.
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
 
 ### **2.4. Infraestructura y despliegue**
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0001 y los ADR 0012 a 0015.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-17, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor (datos, API, plataforma, seguridad y simplicidad), cuyos hallazgos fusiona el agente presidente.
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+La respuesta Q-2 (KYP se instala como paquete 2GP en la org del partner) dio lugar al ADR 0015.
+
+```text
+For the open questions of the document docs/architecture/tdd/0001-mvp-architecture.md in the branch docs/KYP-17-architecture-diagram these are the answers
+Q-1    What volumes must be supported (A21)? Dozen of packages with no more than 20 version each with 100 customers and 300 orgs.
+Q-2    Which org does KYP run in, and how is it installed (D7)? KYP will run in customer orgs installed via 2GP package
+Q-3    FR-09 asks for the commit. Is the tag an acceptable source, or may the commit stay empty (RK-1)? How commit will be fill in will be decided later in future phases of the project
+Q-4    Is access to all KYP data or none enough (ADR 0014)? For the MVP it's
+Q-5    Is an indented tree readable enough for long ancestry chains (ADR 0012)? It's for now, if during development and testing it's not enough alterantive option can be considered
+Q-6    OQ-1 to OQ-5 of the user stories are still open and decide rules in the Domain classes. Those questions are answered in the open questions section of the branch of the user stories
+```
 
 ### **2.5. Seguridad**
 
 **Prompt 1:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Agente `aaf-author` (arquitecto de soluciones), que redactó el diseño técnico TDD 0001 y los ADR 0012 a 0015.
+
+```text
+@"aaf-author (agent)" pick up the ticket KYP-17, create it commit branch, implement what´s required in the ticket and create a PR
+```
+
 **Prompt 2:**
 
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor (datos, API, plataforma, seguridad y simplicidad), cuyos hallazgos fusiona el agente presidente.
+
+```text
+Review docs/architecture/tdd/0001-mvp-architecture.md and answer in the format your instructions require.
+```
+
 **Prompt 3:**
+
+Claude Code, Claude Sonnet 5.5 ([sesión completa](prompts/2026-12-01-architecture-diagram.md))
+
+Revisión del panel AAF lanzada por la habilidad `/forum-review`: este es el prompt que recibe cada agente revisor (datos, API, plataforma, seguridad y simplicidad), cuyos hallazgos fusiona el agente presidente. Aquí, sobre la especificación de la API (TDD 0003), con el asesor de seguridad.
+
+```text
+Review docs/architecture/tdd/0003-api-specification.md and answer in the format your instructions require.
+```
 
 ### **2.6. Tests**
 
